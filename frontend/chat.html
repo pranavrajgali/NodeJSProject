@@ -5,14 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NeuralChat — Deep Intelligence</title>
   <link rel="stylesheet" href="css/chat.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-header">
-      <div class="brand-icon">💠</div>
-      <span class="brand-name">NEURALCHAT</span>
+      <div class="brand-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2z"></path>
+        </svg>
+      </div>
+      <span class="brand-name">NeuralChat</span>
     </div>
 
     <div class="user-profile">
@@ -54,7 +59,11 @@
 
     <div class="messages-container" id="messages-container">
       <div class="empty-state">
-        <div class="empty-icon">💠</div>
+        <div class="empty-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2z"></path>
+          </svg>
+        </div>
         <h2>Ready to assist</h2>
         <p>Select a conversation from the sidebar or start a new one to begin.</p>
       </div>

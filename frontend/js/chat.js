@@ -164,7 +164,7 @@ function renderMessages() {
         <span class="message-time">${new Date(msg.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>
       </div>
       <div class="message-bubble">
-        ${escapeHTML(msg.content)}
+        ${isAI ? marked.parse(msg.content) : escapeHTML(msg.content)}
       </div>
     `;
     messagesContainer.appendChild(item);
