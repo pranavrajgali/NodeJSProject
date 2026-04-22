@@ -10,12 +10,17 @@ const db = require('../config/db');
 // Send a new chat message
 const createMessage = async (req, res, next) => {
   try {
-    const { content } = req.body;
+    const { content, chatId } = req.body;
     const userId = req.user.id;
 
+    if (!chatId) return res.status(400).json({success:false, message:"chatId is required"});
+
     // 1. Save user message
-    const result = await Message.create(userId, content);
-    const newMessage = await Message.getById(result.insertId);
+    const result = await Message.create(chatId, userId, content);
+    
+    // SQLite result.insertId handling
+    const insertId = result.insertId;
+    const newMessage = await Message.getById(insertId);
 
     // 2. Call Groq AI
     let aiMessageData = null;
@@ -23,7 +28,7 @@ const createMessage = async (req, res, next) => {
       if (process.env.GROQ_API_KEY && process.env.GROQ_API_KEY !== 'YOUR_GROQ_API_KEY_HERE') {
         const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
         
-        const allMsgs = await Message.getAll();
+        const allMsgs = await Message.getByChatId(chatId);
         const history = allMsgs.map(m => ({
             role: m.username === 'NeuralChat AI' ? 'assistant' : 'user',
             content: m.content
@@ -47,8 +52,9 @@ const createMessage = async (req, res, next) => {
         const [rows] = await db.execute("SELECT id FROM users WHERE username = 'NeuralChat AI'");
         const aiUserId = rows[0].id;
         
-        const aiResult = await Message.create(aiUserId, aiResponseContent);
-        aiMessageData = await Message.getById(aiResult.insertId);
+        const aiResult = await Message.create(chatId, aiUserId, aiResponseContent);
+        const aiInsertId = aiResult.insertId;
+        aiMessageData = await Message.getById(aiInsertId);
       }
     } catch (aiError) {
         console.error("Groq AI Error:", aiError.message);
@@ -66,15 +72,17 @@ const createMessage = async (req, res, next) => {
   }
 };
 
-// ─── READ ALL: GET /api/messages ──────────────────────────────────────────────
-// Get all messages in the chat (the full chat history)
+// ─── READ CHAT MESSAGES: GET /api/messages?chatId=1 ──────────────────────────────
 const getAllMessages = async (req, res, next) => {
   try {
-    const messages = await Message.getAll();
+    const chatId = req.query.chatId;
+    if (!chatId) return res.status(400).json({success:false, message: "chatId query parameter required"});
+    
+    const messages = await Message.getByChatId(chatId);
 
     res.status(200).json({
       success: true,
-      count: messages.length,      // How many messages total
+      count: messages.length,
       data: messages
     });
 

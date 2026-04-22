@@ -7,32 +7,31 @@ const db = require('../config/db');
 const Message = {
 
   // ─── CREATE: Save a new message to database ────────────────────────────────
-  async create(userId, content) {
+  async create(chatId, userId, content) {
     const sql = `
-      INSERT INTO messages (user_id, content)
-      VALUES (?, ?)
+      INSERT INTO messages (chat_id, user_id, content)
+      VALUES (?, ?, ?)
     `;
-    const [result] = await db.execute(sql, [userId, content]);
+    const [result] = await db.execute(sql, [chatId, userId, content]);
     return result;
   },
 
-  // ─── READ ALL: Get all messages with the username of the sender ─────────────
-  // We JOIN the users table to also get the username
-  async getAll() {
+  // ─── READ: Get all messages by a specific chat ─────────────────────────────
+  async getByChatId(chatId) {
     const sql = `
       SELECT
         messages.id,
         messages.content,
         messages.created_at,
         messages.updated_at,
-        users.username,
-        users.id AS user_id
+        COALESCE(users.username, 'Unknown User') as username,
+        messages.user_id
       FROM messages
-      INNER JOIN users ON messages.user_id = users.id
+      LEFT JOIN users ON messages.user_id = users.id
+      WHERE messages.chat_id = ?
       ORDER BY messages.created_at ASC
     `;
-    // ORDER BY ASC = oldest message first (normal chat order)
-    const [rows] = await db.execute(sql);
+    const [rows] = await db.execute(sql, [chatId]);
     return rows;
   },
 
@@ -44,10 +43,10 @@ const Message = {
         messages.content,
         messages.created_at,
         messages.updated_at,
-        users.username,
-        users.id AS user_id
+        COALESCE(users.username, 'Unknown User') as username,
+        messages.user_id
       FROM messages
-      INNER JOIN users ON messages.user_id = users.id
+      LEFT JOIN users ON messages.user_id = users.id
       WHERE messages.id = ?
     `;
     const [rows] = await db.execute(sql, [messageId]);

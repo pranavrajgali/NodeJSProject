@@ -3,7 +3,7 @@
 // Handles form submission, API calls, and token storage
 
 // ─── CONFIG ───────────────────────────────────────────────────────────────────
-const API_BASE = 'http://localhost:5000/api'; // Change this if your server runs on a different port
+const API_BASE = '/api';
 
 // ─── TAB SWITCHING ────────────────────────────────────────────────────────────
 function switchTab(tab) {

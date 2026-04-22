@@ -45,6 +45,9 @@ app.use('/api/auth', authRoutes);
 // All message routes: /api/messages, /api/messages/:id, /api/messages/my
 app.use('/api/messages', messageRoutes);
 
+const chatRoutes = require('./routes/chatRoutes');
+app.use('/api/chats', chatRoutes);
+
 // Root API health check
 app.get('/api', (req, res) => {
   res.json({

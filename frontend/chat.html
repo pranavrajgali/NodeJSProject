@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Chat System — Chat</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>NeuralChat — Deep Intelligence</title>
   <link rel="stylesheet" href="css/chat.css">
 </head>
 <body>
@@ -14,29 +11,32 @@
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-header">
-      <div class="brand-icon">⬡</div>
-      <span class="brand-name">NeuralChat</span>
+      <div class="brand-icon">💠</div>
+      <span class="brand-name">NEURALCHAT</span>
     </div>
 
     <div class="user-profile">
       <div class="avatar" id="user-avatar">?</div>
       <div class="user-info">
         <div class="user-name" id="sidebar-username">Loading...</div>
-        <div class="user-status">● Online</div>
+        <div class="user-status">Online</div>
       </div>
     </div>
 
-    <nav class="sidebar-nav">
-      <button class="nav-item active" id="btn-all-msgs" onclick="loadAllMessages()">
-        <span class="nav-icon">💬</span> All Messages
+    <div class="sidebar-actions">
+      <button class="btn-new-chat" onclick="createNewChat()">
+        <span>+</span> New Conversation
       </button>
-      <button class="nav-item" id="btn-my-msgs" onclick="loadMyMessages()">
-        <span class="nav-icon">👤</span> My Messages
-      </button>
+    </div>
+
+    <nav class="sidebar-nav" id="chat-list">
+      <!-- Session items injected here -->
     </nav>
 
     <div class="sidebar-footer">
-      <button class="btn-logout" onclick="handleLogout()">⏻ Logout</button>
+      <button class="btn-logout" onclick="handleLogout()">
+        <span class="logout-icon">⏻</span> Logout
+      </button>
     </div>
   </aside>
 
@@ -44,66 +44,46 @@
   <main class="chat-main">
     <header class="chat-header">
       <div class="chat-title">
-        <span class="chat-icon">💬</span>
-        <span id="chat-heading">Global Chat</span>
+        <span id="chat-heading" class="chat-heading-text">Select a Conversation</span>
       </div>
       <div class="header-actions">
         <span id="msg-count" class="msg-count">0 messages</span>
-        <button class="btn-refresh" onclick="refreshMessages()">↺</button>
+        <button class="btn-refresh" title="Refresh Messages" onclick="refreshMessages()">↺</button>
       </div>
     </header>
 
-    <div id="chat-notification" class="chat-notification hidden"></div>
-
     <div class="messages-container" id="messages-container">
-      <div class="loading-state" id="loading-state">
-        <div class="loading-spinner"></div>
-        <p>Loading messages...</p>
+      <div class="empty-state">
+        <div class="empty-icon">💠</div>
+        <h2>Ready to assist</h2>
+        <p>Select a conversation from the sidebar or start a new one to begin.</p>
       </div>
     </div>
 
-    <footer class="chat-footer">
-      <div class="input-area">
-        <textarea id="message-input" class="message-textarea" placeholder="Type a message..." rows="1"></textarea>
-        <div class="input-actions">
-          <div id="char-counter" class="char-counter">0/1000</div>
-          <button id="btn-send" class="btn-send" onclick="sendMessage()">Send ➤</button>
+    <footer class="chat-footer" id="chat-footer" style="display: none;">
+      <div class="input-wrapper">
+        <textarea id="message-input" class="message-textarea" placeholder="Message NeuralChat..." rows="1" disabled></textarea>
+        <div class="input-footer">
+          <div id="char-counter" class="char-count">0 / 1000</div>
+          <button id="btn-send" class="btn-send" onclick="sendMessage()" disabled>
+            Send Entry ➔
+          </button>
         </div>
       </div>
     </footer>
   </main>
 
-  <!-- EDIT MODAL -->
-  <div id="edit-modal" class="modal-overlay hidden">
+  <!-- MODALS -->
+  <!-- Rename Modal -->
+  <div id="rename-modal" class="modal-overlay hidden">
     <div class="modal">
-      <div class="modal-header">
-        <h3>Edit Message</h3>
-        <button class="modal-close" onclick="closeEditModal()">✖</button>
-      </div>
+      <div class="modal-header"><h3>Rename Conversation</h3></div>
       <div class="modal-body">
-        <div id="edit-error" class="alert alert-error hidden" style="margin-bottom:15px;"></div>
-        <textarea id="edit-content" class="form-input"></textarea>
+        <input type="text" id="rename-input" class="modal-input" placeholder="Enter new title...">
       </div>
       <div class="modal-footer">
-        <button class="btn-secondary" onclick="closeEditModal()">Cancel</button>
-        <button class="btn-primary" onclick="saveEdit()">Save Changes</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- DELETE MODAL -->
-  <div id="delete-modal" class="modal-overlay hidden">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <h3>Delete Message</h3>
-        <button class="modal-close" onclick="closeDeleteModal()">✖</button>
-      </div>
-      <div class="modal-body">
-        <p>Are you sure you want to delete this message? This action cannot be undone.</p>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
-        <button class="btn-danger" onclick="confirmDelete()">Delete</button>
+        <button class="btn-secondary" onclick="closeRenameModal()">Cancel</button>
+        <button class="btn-primary" onclick="confirmRename()">Update</button>
       </div>
     </div>
   </div>

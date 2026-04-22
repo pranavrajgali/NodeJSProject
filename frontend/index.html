@@ -1,113 +1,94 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Chat System — Login</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-  <!-- CSS -->
-
+  <title>NeuralChat — Access Terminal</title>
   <link rel="stylesheet" href="css/auth.css">
 </head>
-
 <body>
   <div class="bg-grid"></div>
   <div class="bg-glow"></div>
 
   <div class="auth-container">
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">💠</div>
+      <h1 class="brand-name">NEURALCHAT</h1>
+      <p class="brand-tagline">Advanced Neural Interface</p>
+    </div>
 
-```
-<!-- Brand -->
-<div class="brand">
-  <div class="brand-icon">⬡</div>
-  <h1 class="brand-name">NeuralChat</h1>
-  <p class="brand-tagline">AI-Powered Chat Backend System</p>
-</div>
+    <!-- Tabs -->
+    <div class="tab-switcher">
+      <button class="tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+      <button class="tab" id="tab-register" onclick="switchTab('register')">Register</button>
+      <div class="tab-indicator" id="tab-indicator"></div>
+    </div>
 
-<!-- Tabs -->
-<div class="tab-switcher">
-  <button class="tab active" id="tab-login" onclick="switchTab('login')">Login</button>
-  <button class="tab" id="tab-register" onclick="switchTab('register')">Register</button>
-  <div class="tab-indicator" id="tab-indicator"></div>
-</div>
+    <!-- LOGIN -->
+    <div class="form-panel" id="panel-login">
+      <div id="login-error" class="alert alert-error hidden"></div>
+      <div id="login-success" class="alert alert-success hidden"></div>
 
-<!-- LOGIN -->
-<div class="form-panel" id="panel-login">
+      <div class="form-group">
+        <label class="form-label">Identity (Email)</label>
+        <input type="email" id="login-email" class="form-input" placeholder="name@neural.net" />
+      </div>
 
-  <div id="login-error" class="alert alert-error hidden"></div>
-  <div id="login-success" class="alert alert-success hidden"></div>
+      <div class="form-group">
+        <label class="form-label">Cipher (Password)</label>
+        <div class="input-wrapper">
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" />
+          <button type="button" class="toggle-pass" onclick="togglePassword('login-password', this)">👁</button>
+        </div>
+      </div>
 
-  <div class="form-group">
-    <label class="form-label">Email Address</label>
-    <input type="email" id="login-email" class="form-input" placeholder="you@example.com" />
-  </div>
+      <button id="btn-login" class="btn-primary" onclick="handleLogin()">
+        <span class="btn-text">Authenticate ➔</span>
+        <span class="btn-loader hidden">⟳</span>
+      </button>
 
-  <div class="form-group">
-    <label class="form-label">Password</label>
-    <div class="input-wrapper">
-      <input type="password" id="login-password" class="form-input" placeholder="Enter your password" />
-      <button type="button" class="toggle-pass" onclick="togglePassword('login-password', this)">👁</button>
+      <p class="form-footer">
+        New to the network? 
+        <a href="#" onclick="switchTab('register')">Initialize Identity</a>
+      </p>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="form-panel hidden" id="panel-register">
+      <div id="register-error" class="alert alert-error hidden"></div>
+      <div id="register-success" class="alert alert-success hidden"></div>
+
+      <div class="form-group">
+        <label class="form-label">Public Handle</label>
+        <input type="text" id="reg-username" class="form-input" placeholder="Neural_User" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Contact Email</label>
+        <input type="email" id="reg-email" class="form-input" placeholder="name@neural.net" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Security Cipher</label>
+        <div class="input-wrapper">
+          <input type="password" id="reg-password" class="form-input" placeholder="Min 6 characters" />
+          <button type="button" class="toggle-pass" onclick="togglePassword('reg-password', this)">👁</button>
+        </div>
+      </div>
+
+      <button id="btn-register" class="btn-primary" onclick="handleRegister()">
+        <span class="btn-text">Initialize Identity ➔</span>
+        <span class="btn-loader hidden">⟳</span>
+      </button>
+
+      <p class="form-footer">
+        Already registered? 
+        <a href="#" onclick="switchTab('login')">Resume Session</a>
+      </p>
     </div>
   </div>
-
-  <!-- ✅ FIXED BUTTON -->
-  <button id="btn-login" class="btn-primary" onclick="handleLogin()">
-    <span class="btn-text">Sign In</span>
-    <span class="btn-loader hidden">⟳</span>
-  </button>
-
-  <p class="form-footer">
-    Don't have an account? 
-    <a href="#" onclick="switchTab('register')">Create one</a>
-  </p>
-</div>
-
-<!-- REGISTER -->
-<div class="form-panel hidden" id="panel-register">
-
-  <div id="register-error" class="alert alert-error hidden"></div>
-  <div id="register-success" class="alert alert-success hidden"></div>
-
-  <div class="form-group">
-    <label class="form-label">Username</label>
-    <input type="text" id="reg-username" class="form-input" placeholder="student_123" />
-  </div>
-
-  <div class="form-group">
-    <label class="form-label">Email</label>
-    <input type="email" id="reg-email" class="form-input" placeholder="you@example.com" />
-  </div>
-
-  <div class="form-group">
-    <label class="form-label">Password</label>
-    <div class="input-wrapper">
-      <input type="password" id="reg-password" class="form-input" placeholder="Create a password" />
-      <button type="button" class="toggle-pass" onclick="togglePassword('reg-password', this)">👁</button>
-    </div>
-  </div>
-
-  <!-- ✅ FIXED BUTTON -->
-  <button id="btn-register" class="btn-primary" onclick="handleRegister()">
-    <span class="btn-text">Create Account</span>
-    <span class="btn-loader hidden">⟳</span>
-  </button>
-
-  <p class="form-footer">
-    Already have an account? 
-    <a href="#" onclick="switchTab('login')">Sign in</a>
-  </p>
-</div>
-```
-
-  </div>
-
-  <!-- JS -->
 
   <script src="js/auth.js"></script>
-
 </body>
 </html>
