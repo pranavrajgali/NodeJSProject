@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get Chats
+method: GET
+url: '{{base_url}}/api/chats'
+order: 1000
+headers:
+  - key: Authorization
+    value: 'Bearer {{token}}'

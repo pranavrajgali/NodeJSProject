@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get My Messages
+method: GET
+url: '{{base_url}}/api/messages/my'
+order: 3000
+headers:
+  - key: Authorization
+    value: 'Bearer {{token}}'

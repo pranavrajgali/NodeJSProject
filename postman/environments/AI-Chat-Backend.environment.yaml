@@ -1,0 +1,15 @@
+postman_environment_v1:
+  name: 'AI Chat Backend - Local'
+  values:
+    - key: baseUrl
+      value: 'http://localhost:5000'
+      enabled: true
+    - key: authToken
+      value: ''
+      enabled: true
+    - key: chatId
+      value: '1'
+      enabled: true
+    - key: messageId
+      value: '1'
+      enabled: true

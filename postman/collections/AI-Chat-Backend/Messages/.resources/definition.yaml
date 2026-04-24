@@ -1,0 +1,4 @@
+$kind: collection
+name: Messages
+description: Message CRUD endpoints — send, retrieve, update, and delete messages. All routes require a valid JWT token.
+order: 3000

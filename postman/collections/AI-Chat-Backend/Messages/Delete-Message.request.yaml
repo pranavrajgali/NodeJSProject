@@ -1,0 +1,8 @@
+$kind: http-request
+name: Delete Message
+method: DELETE
+url: '{{base_url}}/api/messages/{{messageId}}'
+order: 6000
+headers:
+  - key: Authorization
+    value: 'Bearer {{token}}'

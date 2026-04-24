@@ -1,0 +1,16 @@
+$kind: http-request
+name: Update Message
+method: PUT
+url: '{{base_url}}/api/messages/{{messageId}}'
+order: 5000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer {{token}}'
+body:
+  type: json
+  content: |-
+    {
+      "content": "This message has been edited!"
+    }

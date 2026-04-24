@@ -1,0 +1,8 @@
+$kind: http-request
+name: Delete Chat
+method: DELETE
+url: '{{base_url}}/api/chats/{{chatId}}'
+order: 4000
+headers:
+  - key: Authorization
+    value: 'Bearer {{token}}'

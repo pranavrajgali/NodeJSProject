@@ -1,0 +1,5 @@
+$kind: http-request
+name: API Health Check
+method: GET
+url: '{{base_url}}/api'
+order: 1000

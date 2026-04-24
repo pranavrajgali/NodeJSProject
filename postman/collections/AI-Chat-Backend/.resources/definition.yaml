@@ -1,0 +1,12 @@
+$kind: collection
+name: AI Chat Backend
+description: |-
+  Complete API collection for the AI Chat Backend application.
+  Covers authentication, chat management, and messaging endpoints.
+variables:
+  - key: base_url
+    value: 'http://localhost:5000'
+    description: Base URL for the AI Chat Backend server
+  - key: token
+    value: ''
+    description: JWT auth token (auto-set by Login request test script)

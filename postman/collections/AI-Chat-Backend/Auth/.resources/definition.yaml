@@ -1,0 +1,4 @@
+$kind: collection
+name: Auth
+description: Authentication endpoints — register, login, and profile retrieval.
+order: 1000

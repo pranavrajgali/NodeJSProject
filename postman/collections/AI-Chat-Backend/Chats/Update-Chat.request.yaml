@@ -1,0 +1,16 @@
+$kind: http-request
+name: Update Chat
+method: PUT
+url: '{{base_url}}/api/chats/{{chatId}}'
+order: 3000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer {{token}}'
+body:
+  type: json
+  content: |-
+    {
+      "title": "Updated Chat Title"
+    }

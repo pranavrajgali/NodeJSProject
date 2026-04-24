@@ -1,0 +1,4 @@
+$kind: collection
+name: Chats
+description: Chat management endpoints — create, list, update, and delete chats. All routes require a valid JWT token.
+order: 2000
